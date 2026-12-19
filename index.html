@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap2Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --navy: #071D32; --orange: #FF7900; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: var(--navy);
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  main {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 32px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: var(--navy);
+    background-image: radial-gradient(rgba(255,255,255,0.07) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+
+  /* Pulsing rings behind the content */
+  .rings {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 760px; height: 760px;
+    margin: -380px 0 0 -380px;
+    pointer-events: none;
+  }
+  .ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--orange);
+    animation: ring 4.5s ease-out infinite;
+  }
+  .ring:nth-child(2) { animation-delay: 1.5s; }
+  .ring:nth-child(3) { animation-delay: 3s; }
+
+  .wrap {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+  }
+
+  /* Logo in a circle */
+  .logo {
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: #fff;
+    border: 4px solid var(--orange);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+    animation: up .8s cubic-bezier(.2,.7,.2,1) backwards, bob 5s ease-in-out .8s infinite;
+  }
+  .logo img { width: 138px; height: 138px; display: block; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #FFB066;
+    font-size: 14px; font-weight: 600;
+    animation: up .8s cubic-bezier(.2,.7,.2,1) .25s backwards;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); animation: blink 1.6s ease-in-out infinite; }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    animation: up .8s cubic-bezier(.2,.7,.2,1) .4s backwards;
+  }
+  h1 span { color: var(--orange); }
+
+  .lead {
+    margin: 0;
+    max-width: 480px;
+    font-size: 18px; line-height: 1.6;
+    color: #C9D4E0;
+    animation: up .8s cubic-bezier(.2,.7,.2,1) .4s backwards;
+  }
+
+  .buttons {
+    width: 100%; max-width: 420px;
+    display: flex; flex-direction: column; gap: 16px;
+    margin-top: 6px;
+    animation: up .8s cubic-bezier(.2,.7,.2,1) .55s backwards;
+  }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    border-radius: 18px;
+    font-weight: 800;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .btn:hover { transform: translateY(-3px); }
+  .btn svg { flex: none; }
+  .btn-wa {
+    min-height: 66px; padding: 0 32px;
+    background: var(--orange); color: var(--navy);
+    font-size: 19px;
+    animation: pulse 2.2s ease-out infinite;
+  }
+  .btn-tg {
+    min-height: 60px; padding: 0 32px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    color: #fff;
+    font-size: 17px; font-weight: 700;
+  }
+  .btn-tg:hover { background: rgba(255,255,255,0.08); }
+
+  .trust {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 10px 26px;
+    color: #C9D4E0;
+    font-size: 14px; font-weight: 600;
+    animation: up .8s cubic-bezier(.2,.7,.2,1) .7s backwards;
+  }
+  .trust div { display: inline-flex; align-items: center; gap: 8px; }
+
+  @keyframes up    { from { opacity: 0; transform: translateY(28px); } }
+  @keyframes bob   { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  @keyframes ring  { 0% { transform: scale(.4); opacity: .7; } 100% { transform: scale(1.25); opacity: 0; } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,121,0,.6); } 100% { box-shadow: 0 0 0 24px rgba(255,121,0,0); } }
+
+  /* Small phones */
+  @media (max-width: 520px) {
+    .wrap { gap: 20px; }
+    .logo { width: 128px; height: 128px; }
+    .logo img { width: 116px; height: 116px; }
+    .lead { font-size: 16px; }
+    .pill { font-size: 13px; }
+    .btn-wa { font-size: 17px; padding: 0 20px; min-height: 62px; }
+    .btn-tg { font-size: 16px; padding: 0 20px; }
+  }
+  @media (max-height: 640px) { .wrap { gap: 16px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="rings" aria-hidden="true">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  </div>
+
+  <div class="wrap">
+    <div class="logo"><img src="mylogo.jpeg" alt="Tap2Page logo"></div>
+
+    <div class="pill"><span class="dot"></span>Saw it in a reel? Chat with us now</div>
+
+    <h1>Liked What You Saw? <span>Let's Connect.</span></h1>
+
+    <p class="lead">Contact us and get all the details you need.</p>
+
+    <div class="buttons">
+      <a id="wa" class="btn btn-wa" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Message us on WhatsApp
+      </a>
+      <a id="tg" class="btn btn-tg" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        Join our Telegram channel
+      </a>
+    </div>
+
+    <div class="trust">
+      <div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FF7900" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Direct Communication</div>
+      <div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FF7900" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Quick Setup Support</div>
+      <div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FF7900" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Complete Product Details</div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // ====== EDIT THESE 3 LINES ======
+  var WHATSAPP_NUMBER = "+1 (469) 697-2056";               // country code + number, digits only (e.g. 919876543210)
+  var WHATSAPP_MESSAGE = "Hi! I saw your reel and I would like to know more.";
+  var TELEGRAM_LINK = "https://t.me/tap2pagee";    // your Telegram channel link
+  // ================================
+
+  document.getElementById("wa").href =
+    "https://wa.me/" + WHATSAPP_NUMBER.replace(/[^0-9]/g, "") + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+  document.getElementById("tg").href = TELEGRAM_LINK;
+</script>
+
+</body>
+</html>
